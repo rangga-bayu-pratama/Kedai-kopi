@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profil Warung Favoritku</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div>
+    <h1 style="background-color: cyan; width: 140px; border-radius: 10px; color: black; height: 40px;">&nbsp;Twilight</h1>
+    <p align="center" style="color: black; background-color: cyan;"><b>Kedai kopi Twilight</b></p>
+    
+    <img src="image.png" style="float: left; margin-right: 15px; width: 250px;" />
+    <p align="justify">
+      Kedaiku adalah kedai kopi terenak di kota Dumai, tempat terbaik untuk menikmati cita rasa kopi yang autentik dan suasana yang hangat...
+    </p>
+  </div>
+
+  <br />
+  <div style="clear: both; text-align: left;">
+    <h2 style="background-color: cyan; width: 200px; border-radius: 50px; color: black;">&nbsp;&nbsp;Daftar Menu</h2>
+
+    <div style="float: right;">
+      <h3>Minuman</h3>
+      <ul>
+        <li>☕ Espresso</li>
+        <li>🧋 Kopi Susu Gula Aren</li>
+        <li>🥛 Cappuccino</li>
+        <li>🍫 Coklat Panas</li>
+        <li>🍹 Es Teh Lemon</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>&nbsp;Makanan</h3>
+      <ul>
+        <li>🍞 Roti Bakar Coklat Keju</li>
+        <li>🍰 Cheesecake</li>
+        <li>🍜 Mie Goreng Spesial</li>
+        <li>🍗 Ayam Crispy</li>
+        <li>🥪 Sandwich Telur</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="background-color: cyan; width: 200px; border-radius: 50px; color: black;">&nbsp;&nbsp;Tabel Menu</h2>
+
+  <table border="1" cellpadding="10" cellspacing="0" style="width: 80%; margin: auto; border-collapse: collapse;">
+    <thead style="background-color: #f2f2f2;">
+      <tr style="background-color: cyan; color: black;">
+        <th>Nama Menu</th>
+        <th>Kategori</th>
+        <th>Harga</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Espresso</td><td>Minuman</td><td>Rp 15.000</td></tr>
+      <tr><td>Kopi Susu Gula Aren</td><td>Minuman</td><td>Rp 18.000</td></tr>
+      <tr><td>Cappuccino</td><td>Minuman</td><td>Rp 20.000</td></tr>
+      <tr><td>Es Teh Lemon</td><td>Minuman</td><td>Rp 10.000</td></tr>
+      <tr><td>Roti Bakar Coklat Keju</td><td>Makanan</td><td>Rp 17.000</td></tr>
+      <tr><td>Cheesecake</td><td>Makanan</td><td>Rp 25.000</td></tr>
+      <tr><td>Mie Goreng Spesial</td><td>Makanan</td><td>Rp 22.000</td></tr>
+      <tr><td>Ayam Crispy</td><td>Makanan</td><td>Rp 23.000</td></tr>
+    </tbody>
+  </table>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <p>Klik tombol di bawah untuk memesan</p>
+    <button onclick="Gotonextpage()" style="background-color: green;border-radius: 10px;color: white;height: 40px;">Buat Pesanan</button>
+  </div>
+
+  <script>
+    function Gotonextpage() {
+      
+    window.location.href = "2.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Formulir Pemesanan</title>
+</head>
+<link rel="stylesheet" href="2.css">
+<body>
+  <fieldset>
+    <legend>
+      <h1 align="center" style="background-color: cyan; color: black; border-radius: 10px; padding: 10px;">
+        Formulir Pemesanan Kedaiku
+      </h1>
+    </legend>
+
+    <form onsubmit="return validasiForm()">
+      <table>
+        <tr>
+          <td>Nama penerima</td>
+          <td>:</td>
+          <td><input type="text" id="nama" required /></td>
+        </tr>
+        <tr>
+          <td>No Telepon penerima</td>
+          <td>:</td>
+          <td><input type="text" id="telepon" required /></td>
+        </tr>
+        <tr>
+          <td>Pilihan menu</td>
+          <td>:</td>
+          <td>
+            <select id="menu" onchange="tampilkanHarga()" required>
+              <option value="">-- Pilih Menu --</option>
+              <option value="kopi">Kopi</option>
+              <option value="teh">Teh</option>
+              <option value="nasi_goreng">Nasi Goreng</option>
+              <option value="mie_goreng">Mie Goreng</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>Alamat</td>
+          <td>:</td>
+          <td><textarea id="alamat" cols="30" rows="4" required></textarea></td>
+        </tr>
+        <tr>
+        <tr>
+          <td>Catatan tambahan</td>
+          <td>:</td>
+          <td><textarea id="Catatan" cols="30" rows="4" required></textarea></td>
+        </tr>
+        <tr>
+          <td>Metode Pembayaran</td>
+          <td>:</td>
+          <td>
+            <input type="radio" name="bayar" value="Ovo" required />Ovo
+            <input type="radio" name="bayar" value="ShopeePay" />ShopeePay
+            <input type="radio" name="bayar" value="Dana" />Dana
+            <input type="radio" name="bayar" value="COD" />COD
+          </td>
+        </tr>
+        <tr>
+          <td>Bukti Pembayaran</td>
+          <td>:</td>
+          <td><input type="file" id="bukti" required /></td>
+        </tr>
+        <tr>
+          <td colspan="3"><p id="Subtotalpemesanan" style="font-weight: bold;"></p></td>
+        </tr>
+        <tr>
+          <td colspan="3">
+            <button type="submit" style="background-color: green;color: white;border-radius: 10px;">PESAN</button>
+            <button type="button" onclick="kembali()" style="background-color: red;color: white;border-radius: 10px;">KEMBALI</button>
+          </td>
+        </tr>
+      </table>
+    </form>
+  </fieldset>
+
+  <script>
+    function tampilkanHarga() {
+      const menu = document.getElementById("menu").value;
+      const hargaEl = document.getElementById("Subtotalpemesanan");
+      let harga = "";
+
+      switch (menu) {
+        case "kopi":
+          harga = "Rp 10.000";
+          break;
+        case "teh":
+          harga = "Rp 8.000";
+          break;
+        case "nasi_goreng":
+          harga = "Rp 18.000";
+          break;
+        case "mie_goreng":
+          harga = "Rp 15.000";
+          break;
+      }
+
+      hargaEl.textContent = harga ? `Total: ${harga}` : "";
+    }
+
+    function kembali() {
+        window.location.href = "index.html";
+    }
+      
+
+    function validasiForm() {
+      const nama = document.getElementById("nama").value.trim();
+      const telepon = document.getElementById("telepon").value.trim();
+      const menu = document.getElementById("menu").value;
+      const alamat = document.getElementById("alamat").value.trim();
+      const pembayaran = document.querySelector('input[name="bayar"]:checked');
+      const bukti = document.getElementById("bukti").value;
+      const Catatan = document.getElementById("catatan").value.trim();
+
+      if (!nama || !telepon || !menu || !alamat || !Catatan +!pembayaran || !bukti) {
+        alert("Semua data wajib diisi!");
+        return false;
+      }
+
+      alert("Pesanan anda sudah diproses, terima kasih telah berbelanja!");
+      return true;
+    }
+  </script>
+</body>
+</html>
